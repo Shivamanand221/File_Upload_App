@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>File Upload</title>
+</head>
+<body>
+  <h2>Upload File to S3</h2>
+  <input type="file" id="fileInput" />
+  <button onclick="uploadFile()">Submit</button>
+
+  <p id="status"></p>
+
+  <script>
+    async function uploadFile() {
+      const file = document.getElementById("fileInput").files[0];
+      if (!file) return alert("Choose a file first");
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      try {
+        const res = await fetch("http://localhost:3001/upload", {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await res.json();
+        document.getElementById("status").innerText = data.message || data.error;
+      } catch (err) {
+        document.getElementById("status").innerText = "Upload failed!";
+      }
+    }
+  </script>
+</body>
+</html>
